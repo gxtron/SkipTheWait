@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkipTheWait</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="selection">
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-copy">
+            <small>Pre-Order Dining Demo</small>
+            <strong>SkipTheWait</strong>
+          </div>
+        </div>
+        <div class="hero-nav">
+          <button class="ghost-btn" data-scroll-target="map-panel">Karte</button>
+          <a class="ghost-btn nav-link" href="operator.html">Betreiber</a>
+          <button class="btn" data-scroll-target="checkout-panel">Checkout</button>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Skip the wait</div>
+          <h1>Vor Ort essen, ohne vor Ort erst zu bestellen.</h1>
+          <p>
+            Restaurants ausw&auml;hlen, Route sehen, Tisch reservieren, Gerichte takten, ETA setzen und erst dann die Bestellung wirklich ausl&ouml;sen.
+          </p>
+        </div>
+        <div class="hero-metrics" id="hero-metrics"></div>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="stack">
+        <article class="panel" id="map-panel">
+          <div class="panel-inner">
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Map Discovery</div>
+                <h2>Restaurants &amp; schnellste Route</h2>
+                <p>Der blaue Puls zeigt deinen Standort. Beim Anklicken eines Restaurants wird direkt eine Demo-Route angezeigt.</p>
+              </div>
+              <div class="badge positive" id="results-badge">0 Treffer</div>
+            </div>
+
+            <div class="filters">
+              <div class="filter-grid">
+                <div class="field">
+                  <label for="search-input">Suche</label>
+                  <input id="search-input" type="search" placeholder="z. B. Pizza oder Sushi">
+                </div>
+                <div class="field">
+                  <label for="cuisine-filter">K&uuml;che</label>
+                  <select id="cuisine-filter"></select>
+                </div>
+                <div class="field">
+                  <label for="rating-filter">Mindestbewertung</label>
+                  <select id="rating-filter">
+                    <option value="0">Alle</option>
+                    <option value="4.0">ab 4.0</option>
+                    <option value="4.3">ab 4.3</option>
+                    <option value="4.5">ab 4.5</option>
+                    <option value="4.7">ab 4.7</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sort-filter">Sortierung</label>
+                  <select id="sort-filter">
+                    <option value="recommended">Empfohlen</option>
+                    <option value="timeSaved">Max. Zeitersparnis</option>
+                    <option value="prep">K&uuml;rzeste Vorbereitung</option>
+                    <option value="rating">Beste Bewertung</option>
+                  </select>
+                </div>
+              </div>
+              <label class="availability">
+                <input id="availability-filter" type="checkbox">
+                Nur mit verf&uuml;gbaren Tischen
+              </label>
+            </div>
+
+            <div class="map-shell">
+              <div id="map"></div>
+              <div class="map-overlay" id="route-overlay"></div>
+            </div>
+            <div class="map-fallback" id="map-fallback">Karte konnte nicht geladen werden. Die Demo bleibt &uuml;ber die Listenansicht nutzbar.</div>
+            <div class="restaurant-list" id="restaurant-list"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-inner" id="restaurant-panel"></div>
+        </article>
+      </section>
+
+      <section class="stack">
+        <article class="panel">
+          <div class="panel-inner" id="reservation-panel"></div>
+        </article>
+
+        <article class="panel" id="checkout-panel">
+          <div class="panel-inner" id="checkout-panel-inner"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <aside class="demo-dock" id="demo-dock">
+    <div class="demo-dock-inner">
+      <div class="demo-dock-top">
+        <div>
+          <div class="eyebrow">Investor Demo</div>
+          <h3>Gef&uuml;hrte Reise</h3>
+        </div>
+        <button class="demo-toggle" id="demo-toggle" type="button" aria-expanded="true">Minimieren</button>
+      </div>
+      <div class="demo-dock-body">
+        <p class="demo-status" id="demo-status">Spielt die Auswahl bis zum Wechsel auf die Status-Seite langsam und sichtbar mit Cursor ab.</p>
+        <div class="demo-actions">
+          <button class="demo-btn primary" id="demo-start">Demo starten</button>
+          <button class="demo-btn" id="demo-stop">Stop</button>
+          <button class="demo-btn" id="demo-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+  <div class="demo-cursor" id="demo-cursor"></div>
+  <div class="demo-ripple" id="demo-ripple"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

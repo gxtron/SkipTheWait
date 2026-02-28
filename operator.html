@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkipTheWait Betreiber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="operator">
+  <div class="shell">
+    <header class="hero status-hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-copy">
+            <small>Restaurant Ops</small>
+            <strong>SkipTheWait</strong>
+          </div>
+        </div>
+        <div class="hero-nav">
+          <a class="ghost-btn nav-link" href="index.html">Auswahl</a>
+          <a class="ghost-btn nav-link" href="status.html">Gaststatus</a>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Operator View</div>
+          <h1>Betriebsseite f&uuml;r Service, Host und K&uuml;che.</h1>
+          <p>Hier l&auml;uft die gleiche Demo aus Restaurant-Sicht: Tisch, ETA, Gangfreigaben und aktuelle K&uuml;chenlage auf einen Blick.</p>
+        </div>
+        <div class="hero-metrics" id="operator-hero-metrics"></div>
+      </div>
+    </header>
+
+    <main class="status-layout">
+      <section class="stack">
+        <article class="panel">
+          <div class="panel-inner" id="operator-main"></div>
+        </article>
+      </section>
+      <section class="stack">
+        <article class="panel">
+          <div class="panel-inner" id="operator-side"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="operator.js"></script>
+</body>
+</html>

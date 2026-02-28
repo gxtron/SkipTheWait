@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkipTheWait Status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="status">
+  <div class="shell">
+    <header class="hero status-hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-copy">
+            <small>Live Status</small>
+            <strong>SkipTheWait</strong>
+          </div>
+        </div>
+        <div class="hero-nav">
+          <a class="ghost-btn nav-link" href="index.html">Neue Auswahl</a>
+          <a class="ghost-btn nav-link" href="operator.html">Betreiber</a>
+        </div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Order Tracking</div>
+          <h1>Deine Vor-Ort-Bestellung l&auml;uft jetzt live.</h1>
+          <p>Hier siehst du Status, Countdown, Check-in, Gang-Abrufe und kannst direkt nachbestellen.</p>
+        </div>
+        <div class="hero-metrics" id="status-hero-metrics"></div>
+      </div>
+    </header>
+
+    <main class="status-layout">
+      <section class="stack">
+        <article class="panel">
+          <div class="panel-inner" id="status-main"></div>
+        </article>
+      </section>
+      <section class="stack">
+        <article class="panel">
+          <div class="panel-inner" id="status-side"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="demo-cursor" id="demo-cursor"></div>
+  <div class="demo-ripple" id="demo-ripple"></div>
+
+  <script src="shared.js"></script>
+  <script src="status.js"></script>
+</body>
+</html>
